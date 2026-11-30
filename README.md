@@ -6,6 +6,7 @@
 
 | 연도 | 공모전 | 작품 | 상태 | 마감 |
 | --- | --- | --- | --- | --- |
+| 2026 | [한국체육산업개발 공공데이터 활용 경진대회](contests/2026-ksponco-public-data/README.md) | K-Show Day | 팀 검토용 기획 초안·데이터 검증 전 | 2026-12-01 |
 | 2026 | [서울관광 프롬프톤](contests/2026-seoul-tourism-promptathon/README.md) | ReRoute Seoul | 개발 기획 초안·공식 조건 확인 중 | 2026-11-29 |
 | 2026 | [외교부 제2회 KOREAZ 콘텐츠 공모전](contests/2026-koreaz-2/README.md) | 2036: TERMS & CONDITIONS | 90초 제작 설계·비주얼 검증 | 2026-10-25 |
 | 2026 | [과기정통부 제1회 지역 현안 해결 솔루션 챌린지](contests/2026-regional-solution-challenge/README.md) | 서울 서북권 고령자 폭염보행 체감열 지도·그늘배치 | 제안서 초안 완료·수치 대조 | 2026-10-11 |
