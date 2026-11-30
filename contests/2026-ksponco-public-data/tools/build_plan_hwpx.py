@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 from hwpx import HwpxDocument
+from hwpx._document.media import add_image  # 그림 바이너리 등록 (공개 add_picture는 본문 끝에만 넣음)
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 FORM = ROOT / "forms" / "official-contest-guide.hwp"
@@ -46,7 +48,10 @@ def parse_content(path: Path) -> dict[str, list[tuple[str, object]]]:
             continue
         if current is None or not line.strip():
             continue
-        if line.startswith("|"):
+        image = re.match(r"!\[(.*)\]\((.+)\)$", line.strip())
+        if image:
+            current.append(("image", (image.group(1).strip(), image.group(2).strip())))
+        elif line.startswith("|"):
             row = [c.strip() for c in line.strip().strip("|").split("|")]
             if current and current[-1][0] == "table":
                 current[-1][1].append(row)
@@ -67,10 +72,24 @@ def column_weights(rows: list[list[str]]) -> list[float]:
     return [max(4, min(n, 40)) for n in longest]
 
 
-def fill_cell(cell, items, width: int) -> None:
+def add_cell_image(doc, cell, rel_path: str, caption: str, width: int) -> None:
+    path = ROOT / rel_path
+    with Image.open(path) as im:
+        w, h = im.size
+    stored = add_image(doc, path.read_bytes(), path.suffix.lstrip(".").lower())
+    para = cell.add_paragraph("", para_pr_id_ref=BODY_PARA, char_pr_id_ref=BODY_CHAR)
+    para.add_picture(str(stored), width=width, height=round(width * h / w), alignment="CENTER")
+    if caption:
+        cell.add_paragraph(caption, para_pr_id_ref=BODY_PARA, char_pr_id_ref=BODY_CHAR)
+
+
+def fill_cell(doc, cell, items, width: int) -> None:
     old = list(cell.paragraphs)
     for kind, value in items:
-        if kind == "head":
+        if kind == "image":
+            caption, rel_path = value
+            add_cell_image(doc, cell, rel_path, caption, width)
+        elif kind == "head":
             cell.add_paragraph(value, para_pr_id_ref=HEAD_PARA, char_pr_id_ref=HEAD_CHAR)
         elif kind == "bullet":
             cell.add_paragraph("- " + value, para_pr_id_ref=BULLET_PARA, char_pr_id_ref=BODY_CHAR)
@@ -103,10 +122,10 @@ def build_plan(blocks) -> None:
     doc = HwpxDocument.open(FORM)
     paras = doc.sections[0].paragraphs
     summary_cell = paras[P_SUMMARY].tables[0].cell(0, 0)
-    fill_cell(summary_cell, blocks["summary"], width=44000)
+    fill_cell(doc, summary_cell, blocks["summary"], width=44000)
     detail = paras[P_DETAIL].tables[0]
     for row, name in DETAIL_ROWS.items():
-        fill_cell(detail.cell(row, 0), blocks[name], width=45500)
+        fill_cell(doc, detail.cell(row, 0), blocks[name], width=45500)
     remove_paragraphs(doc, keep=set(range(P_PLAN_TITLE, P_DETAIL + 1)))
     doc.save(OUT_PLAN)
 
