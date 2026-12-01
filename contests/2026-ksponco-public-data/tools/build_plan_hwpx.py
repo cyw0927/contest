@@ -133,6 +133,7 @@ def build_plan(blocks) -> None:
 def build_application(blocks) -> None:
     doc = HwpxDocument.open(FORM)
     table = doc.sections[0].paragraphs[P_APP_TABLE].tables[0]
+    table.set_cell_text(0, 1, "☐ 개인   ■ 팀")  # 3인 팀 참가(성명·연락처는 팀이 비공개본에 직접 기재)
     table.set_cell_text(0, 6, "■ 활용 사례")
     table.set_cell_text(11, 2, " ".join(v for _, v in blocks["app_title"]))
     table.set_cell_text(12, 2, " ".join(v for _, v in blocks["app_data"]))

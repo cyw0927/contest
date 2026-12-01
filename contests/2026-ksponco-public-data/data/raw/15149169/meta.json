@@ -1,0 +1,18 @@
+[
+ {
+  "pk": "15149169",
+  "uddi": "uddi:529e34c7-352f-4d42-a863-b8ba2b7ab8e2",
+  "fileDetailSn": "1",
+  "atchFileId": "FILE_000000007641452",
+  "dataNm": "한국체육산업개발주식회사_영문 공연정보_20260901",
+  "stdrDe": "09/01/2026",
+  "updtDt": "2026-09-21 17:34:40.000",
+  "registDt": "2026-09-01 09:56:43.000",
+  "nextRegist": "2027-09-01",
+  "rows_meta": "286",
+  "bytes": 62008,
+  "file": "15149169_1.csv",
+  "downloaded_at": "2026-12-01T10:14:47",
+  "portal_url": "https://www.data.go.kr/data/15149169/fileData.do"
+ }
+]

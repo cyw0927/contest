@@ -1,0 +1,18 @@
+[
+ {
+  "pk": "15089962",
+  "uddi": "uddi:808028dd-d639-4f44-823f-97db5db5d322",
+  "fileDetailSn": "1",
+  "atchFileId": "FILE_000000007660570",
+  "dataNm": "한국체육산업개발주식회사_자주 묻는 질문정보_20260819",
+  "stdrDe": "08/19/2026",
+  "updtDt": "2026-09-22 08:56:33.000",
+  "registDt": "2026-08-31 09:34:57.000",
+  "nextRegist": "2027-08-31",
+  "rows_meta": "49",
+  "bytes": 17718,
+  "file": "15089962_1.csv",
+  "downloaded_at": "2026-12-01T10:14:46",
+  "portal_url": "https://www.data.go.kr/data/15089962/fileData.do"
+ }
+]

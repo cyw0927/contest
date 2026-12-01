@@ -1,0 +1,18 @@
+[
+ {
+  "pk": "15138735",
+  "uddi": "uddi:d0e4bf79-59b5-4dc4-b5b8-ecf05e94e98c",
+  "fileDetailSn": "1",
+  "atchFileId": "FILE_000000003042747",
+  "dataNm": "한국체육산업개발주식회사_올림픽공원 입출차 정보_20240731",
+  "stdrDe": "07/31/2024",
+  "updtDt": "2026-09-21 17:14:34.000",
+  "registDt": "2024-10-14 15:38:05.000",
+  "nextRegist": "2027-08-05",
+  "rows_meta": "215528",
+  "bytes": 9914314,
+  "file": "15138735_1.csv",
+  "downloaded_at": "2026-12-01T10:14:44",
+  "portal_url": "https://www.data.go.kr/data/15138735/fileData.do"
+ }
+]

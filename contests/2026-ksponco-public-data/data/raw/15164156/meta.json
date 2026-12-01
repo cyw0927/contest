@@ -1,0 +1,18 @@
+[
+ {
+  "pk": "15164156",
+  "uddi": "uddi:34862174-8dc7-4230-9d35-ea44801c18f1",
+  "fileDetailSn": "1",
+  "atchFileId": "FILE_000000007660688",
+  "dataNm": "한국체육산업개발주식회사_주차장 혼잡도 정보_20260812",
+  "stdrDe": "08/12/2026",
+  "updtDt": "2026-09-22 15:18:14.000",
+  "registDt": "2026-09-09 15:30:16.000",
+  "nextRegist": "2026-09-12",
+  "rows_meta": "699",
+  "bytes": 27596,
+  "file": "15164156_1.csv",
+  "downloaded_at": "2026-12-01T10:14:47",
+  "portal_url": "https://www.data.go.kr/data/15164156/fileData.do"
+ }
+]

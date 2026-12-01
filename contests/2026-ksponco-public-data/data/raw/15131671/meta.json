@@ -1,0 +1,18 @@
+[
+ {
+  "pk": "15131671",
+  "uddi": "uddi:927e88c8-da17-4883-a1d9-e3be66c858fc",
+  "fileDetailSn": "1",
+  "atchFileId": "FILE_000000003683358",
+  "dataNm": "한국체육산업개발주식회사_월별주차현황_20251231",
+  "stdrDe": "12/31/2025",
+  "updtDt": "2026-09-21 17:11:53.000",
+  "registDt": "2026-07-27 09:46:03.000",
+  "nextRegist": "2027-07-27",
+  "rows_meta": "72",
+  "bytes": 2121,
+  "file": "15131671_1.csv",
+  "downloaded_at": "2026-12-01T10:14:45",
+  "portal_url": "https://www.data.go.kr/data/15131671/fileData.do"
+ }
+]
