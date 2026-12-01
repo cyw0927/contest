@@ -155,7 +155,16 @@ const T = {
   why:"제안 이유: 가상 비 예보 시간대와 야외 일정이 겹치므로, 공연 도착 조건을 지키는 안에서 야외 노출을 줄이는 선택지를 보여 줍니다. 비를 피하는 경로나 안전한 경로를 보장하지 않습니다.",
   choose:"이 안 선택",keepBtn:"원래 계획 유지",chosen:a=>`선택: ${a}. 숙소·교통 예약과 결제는 자동으로 바꾸지 않습니다.`,
   notifHead:"알림(설계안, 미구현)",notif:"신청한 공연·시간에 한해 방문 시간대 예보 변화, 공식 기상특보, 귀가 계획 재확인을 알리는 구조를 설계했습니다. 지금은 이 화면 안의 안내만 있으며 푸시 알림은 보내지 않습니다.",
-  scenMemo:"가상 비 시나리오 선택",s6:"내 방문 메모",copy:"메모 복사",copied:"복사했습니다",
+  scenMemo:"가상 비 시나리오 선택",
+  facHead:"공연 하루 편의 정보",facSrc:"출처: 올림픽공원 홈페이지 편의시설·주차 안내(2026-12-01 확인). 운영 정보는 바뀔 수 있으니 방문 전 다시 확인하세요.",
+  lockHead:"짐 보관",lockBody:"유료 물품보관함은 평화의광장 안내센터에 있으며, 안내센터 운영시간(09:00~19:00, 휴게 12:00~13:00)에만 이용할 수 있다고 안내되어 있습니다.",
+  lockRet:s=>`이 공연은 ${s} 시작입니다. 공연이 19:00 이후에 끝나면 공식 안내 기준으로 공연 후에는 보관함에서 짐을 찾을 수 없습니다. 공연장 안 짐 보관 여부는 예매처·주최측 공지를 확인하세요.`,
+  foodHead:"식사·편의점",foods:[["GS25 (KSPO DOME 2층 내부, 핸드볼경기장 2-1문 앞)","08:00~22:00, KSPO DOME 점포는 탄력 운영"],["CU 올림픽공원점 (만남의광장, 올림픽공원역 4번 출구 도보 5분)","07:00~23:00"],["올림픽홀 카페 (올림픽홀 내)","10:00~20:00, 공연행사 시 연장"]],
+  wcHead:"화장실",wcBody:"화장실 위치 목록은 텍스트로 확보하지 못했습니다. 공식 편의시설 위치찾기 지도에서 확인하세요.",
+  payHead:"결제수단 사전 확인",payNote:"공식 페이지에서 결제수단 안내를 찾지 못한 항목은 '미확인'입니다. 이 서비스는 결제를 하지 않습니다.",
+  payCols:["구분","해외 발급 카드","애플페이","알리페이","위챗페이","확인된 사실"],
+  payRows:[["주차요금","미확인","미확인","미확인","미확인","소형 10분당 600원·일 최대 20,000원, 대형행사 시 선불·사전정산·일주차권 없음, 공연 티켓 할인 없음"],["물품보관함","미확인","미확인","미확인","미확인","유료, 안내센터 운영시간에만 이용"]],
+  unverified:"미확인",lFac:"공원 편의시설(공식)",lFacMap:"편의시설 위치찾기(공식)",lInfo:"안내센터 운영 안내(공식)",s6:"내 방문 메모",copy:"메모 복사",copied:"복사했습니다",
   pickShow:"먼저 ①에서 공연을 고르세요.",pickMode:"②에서 이동 수단을 고르면 맞춤 안내가 나옵니다.",
   tab_fri:"금요일",tab_sat:"토요일",tab_sun:"일요일",
   data:"사용 데이터",period:"기준 기간",cond:"비교 조건",ndays:"비교 일수",tdays:"공연일(비교 대상)",bdays:"기준일",scope:"집계 범위",
@@ -220,7 +229,16 @@ const T = {
   why:"Why: the hypothetical rain overlaps your outdoor plan, so we show options that keep the show arrival and reduce outdoor time. We do not guarantee a rain-free or safe route.",
   choose:"Choose this",keepBtn:"Keep original",chosen:a=>`Chosen: ${a}. Bookings and payments are never changed automatically.`,
   notifHead:"Alerts (design, not built)",notif:"Designed: alerts only for the show/time you sign up for: forecast changes, official warnings, return-plan check. Today only in-page notices; no push alerts are sent.",
-  scenMemo:"Hypothetical rain plan",s6:"My visit note",copy:"Copy note",copied:"Copied",
+  scenMemo:"Hypothetical rain plan",
+  facHead:"Show-day essentials",facSrc:"Source: Olympic Park website, facilities and parking pages (checked 2026-12-01). Details may change; re-check before you go.",
+  lockHead:"Luggage storage",lockBody:"Paid lockers are at the Peace Plaza information center and can be used only during its opening hours (09:00–19:00, break 12:00–13:00), per the official page.",
+  lockRet:s=>`This show starts at ${s}. If it ends after 19:00, the official hours mean you cannot collect items from the lockers after the show. Check the ticketing/organiser notice for storage inside the venue.`,
+  foodHead:"Food and convenience stores",foods:[["GS25 (inside KSPO DOME 2F; Handball Stadium Gate 2-1)","08:00–22:00; KSPO DOME stores flexible"],["CU Olympic Park (Meeting Plaza, 5 min from Olympic Park Stn Exit 4)","07:00–23:00"],["Olympic Hall Cafe (inside Olympic Hall)","10:00–20:00, extended on show days"]],
+  wcHead:"Toilets",wcBody:"We could not obtain a text list of toilet locations. Use the official facility map.",
+  payHead:"Check payment methods in advance",payNote:"Items with no payment-method information on official pages are marked 'Unverified'. This service does not process payments.",
+  payCols:["Item","Foreign-issued card","Apple Pay","Alipay","WeChat Pay","Confirmed facts"],
+  payRows:[["Parking fee","Unverified","Unverified","Unverified","Unverified","Small car KRW 600 per 10 min, max KRW 20,000/day; no prepay/pre-settlement/day pass during large events; no ticket discount"],["Lockers","Unverified","Unverified","Unverified","Unverified","Paid; only during information-center hours"]],
+  unverified:"Unverified",lFac:"Park facilities (official)",lFacMap:"Facility map (official)",lInfo:"Information center (official)",s6:"My visit note",copy:"Copy note",copied:"Copied",
   pickShow:"Choose a show in ① first.",pickMode:"Choose how you travel in ② for tailored tips.",
   tab_fri:"Friday",tab_sat:"Saturday",tab_sun:"Sunday",
   data:"Data",period:"Period",cond:"Comparison",ndays:"Days compared",tdays:"Show days",bdays:"Baseline days",scope:"Coverage",
@@ -403,6 +421,15 @@ function renderInfo(){
   if(st.mode){
     h += `<h3>${L_.faqHead} <span class="tag past">${L_.tagPast}</span></h3><p class="muted small">${L_.faqNote(F.source.file_basis_date)}</p>` +
       faq.map(f=>`<details><summary lang="ko">${esc(f.q)}</summary><p class="small" lang="ko">${esc(f.a)}</p><p class="muted small">${st.lang==="en"?"Registered":"등록일"}: ${esc(f.registered)} · ${st.lang==="en"?"ID":"일련번호"} ${esc(f.id)}</p></details>`).join("");
+  }
+  if(show){
+    h += `<h3>${L_.facHead} <span class="tag past">${L_.tagPast}</span></h3><p class="muted small">${L_.facSrc}</p>
+     <p class="small"><b>${L_.lockHead}</b>: ${L_.lockBody}</p><div class="notice small">${L_.lockRet(show.start)}</div>
+     <p class="small"><b>${L_.foodHead}</b></p><ul class="small" style="margin:4px 0;padding-left:20px">${L_.foods.map(f=>`<li>${esc(f[0])}: ${esc(f[1])}</li>`).join("")}</ul>
+     <p class="small"><b>${L_.wcHead}</b>: ${L_.wcBody}</p>
+     <p class="small"><b>${L_.payHead}</b>: ${L_.payNote}</p>
+     <div id="payTable">${L_.payRows.map(r=>`<div class="small" style="border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0"><b>${esc(r[0])}</b><div class="row" style="gap:6px;margin:4px 0">${r.slice(1,5).map((x,i)=>`<span>${esc(L_.payCols[i+1])} <span class="tag warn">${esc(x)}</span></span>`).join("")}</div><span class="muted">${esc(L_.payCols[5])}: ${esc(r[5])}</span></div>`).join("")}</div>
+     <div class="links small"><a href="https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20106010000" target="_blank" rel="noopener">${L_.lInfo}</a><a href="https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20106020000" target="_blank" rel="noopener">${L_.lFac}</a><a href="https://www.ksponco.or.kr/olympicpark/map?mid=a20102000000" target="_blank" rel="noopener">${L_.lFacMap}</a></div>`;
   }
   h += `<h3>${L_.links}</h3><p class="small">${L_.ticketNote}</p><div class="links small">${show?`<a href="${show.url}" target="_blank" rel="noopener">${L_.lShow}</a>`:""}<a href="${LINKS.way}" target="_blank" rel="noopener">${L_.lWay}</a><a href="${LINKS.parking}" target="_blank" rel="noopener">${L_.lParking}</a><a href="${LINKS.faq}" target="_blank" rel="noopener">${L_.lFaq}</a><a href="${LINKS.lost}" target="_blank" rel="noopener">${L_.lLost}</a><a href="${LINKS.eng}" target="_blank" rel="noopener">${L_.lEng}</a></div>`;
   $("infoBody").innerHTML = h;
