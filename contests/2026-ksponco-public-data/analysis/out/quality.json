@@ -28,5 +28,7 @@
   "6월 말에 들어와 7월에 나간 차량은 파일에 없으므로 7월 1일 새벽 출차는 과소 집계된다.",
   "출차일시는 2024-08-18까지 있으나 출차 비교는 7월 날짜만 사용한다."
  ],
- "exact_duplicate_share": 0.1016
+ "exact_duplicate_share": 0.1016,
+ "short_stay_le10_share": 0.3138,
+ "duplicate_share_among_short_stay": 0.2611
 }

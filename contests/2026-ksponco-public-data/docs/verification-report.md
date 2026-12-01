@@ -1,6 +1,6 @@
 # 제출 전 자동 검증 결과
 
-실행: 2026-12-01T11:02:50 · `python tools/verify_submission.py`
+실행: 2026-12-01T11:13:20 · `python tools/verify_submission.py`
 
 **114 / 114 통과**
 

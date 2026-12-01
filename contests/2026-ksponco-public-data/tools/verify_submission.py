@@ -321,8 +321,19 @@ def t_screens(quick=False):
                 val = f"{r['target_entries_mean']:,.1f}".rstrip("0").rstrip(".")
                 if val not in t:
                     errs.append(f"{k} 입차 값 {val} 없음")
-                if s["venue"] != "KSPO DOME" and ((ko and "KSPO DOME 공연일 기록을 참고로" not in t) or (not ko and "KSPO DOME show days are shown for reference" not in t)):
+                if s["venue"] != "KSPO DOME" and ((ko and "KSPO DOME 공연일 기준" not in t) or (not ko and "based on KSPO DOME show days" not in t)):
                     errs.append("다른 공연장 참고 안내 없음")
+            if k in ("sat", "sun") and ((ko and "17~23시 출차 합계" not in t) or (not ko and "17:00–23:59 exit total" not in t)):
+                errs.append("주말 해석 주의 없음")
+            warn_ko, warn_en = "입차가 가장 많이 늘었던 시간대와 겹칩니다", "overlaps the hour when entries rose most"
+            if (not k or s["venue"] != "KSPO DOME") and (warn_ko in t or warn_en in t):
+                errs.append("참고용인데 도착 경고 표시")
+            sh = int(s["start"][:2])
+            arr = re.search(r'<select id="arr">(.*?)</select>', html, re.S)
+            if arr:
+                hours = [int(x) for x in re.findall(r'value="(\d+)"', arr.group(1))]
+                if hours and max(hours) >= max(sh, 13):
+                    errs.append(f"도착 선택지가 시작 시각 이후 포함({max(hours)}시)")
             if s["date"] in HOL and k == "fri" and ((ko and "공휴일" not in t) or (not ko and "public holiday" not in t)):
                 errs.append("공휴일 안내 없음")
             others = {x["venue"] for x in shows if x["date"] == s["date"] and x["venue"] != s["venue"]}

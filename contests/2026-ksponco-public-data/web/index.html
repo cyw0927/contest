@@ -156,7 +156,7 @@ const T = {
   choose:"이 안 선택",keepBtn:"원래 계획 유지",chosen:a=>`선택: ${a}. 숙소·교통 예약과 결제는 자동으로 바꾸지 않습니다.`,
   notifHead:"알림(설계안, 미구현)",notif:"신청한 공연·시간에 한해 방문 시간대 예보 변화, 공식 기상특보, 귀가 계획 재확인을 알리는 구조를 설계했습니다. 지금은 이 화면 안의 안내만 있으며 푸시 알림은 보내지 않습니다.",
   scenMemo:"가상 비 시나리오 선택",
-  facHead:"공연 하루 편의 정보",facSrc:"출처: 올림픽공원 홈페이지 편의시설·주차 안내(2026-12-01 확인). 운영 정보는 바뀔 수 있으니 방문 전 다시 확인하세요.",
+  facHead:"공연 당일 편의 정보",facSrc:"출처: 올림픽공원 홈페이지 편의시설·주차 안내(2026-12-01 확인). 운영 정보는 바뀔 수 있으니 방문 전 다시 확인하세요.",
   lockHead:"짐 보관",lockBody:"유료 물품보관함은 평화의광장 안내센터에 있으며, 안내센터 운영시간(09:00~19:00, 휴게 12:00~13:00)에만 이용할 수 있다고 안내되어 있습니다.",
   lockRet:s=>`이 공연은 ${s} 시작입니다. 공연이 19:00 이후에 끝나면 공식 안내 기준으로 공연 후에는 보관함에서 짐을 찾을 수 없습니다. 공연장 안 짐 보관 여부는 예매처·주최측 공지를 확인하세요.`,
   foodHead:"식사·편의점",foods:[["GS25 (KSPO DOME 2층 내부, 핸드볼경기장 2-1문 앞)","08:00~22:00, KSPO DOME 점포는 탄력 운영"],["CU 올림픽공원점 (만남의광장, 올림픽공원역 4번 출구 도보 5분)","07:00~23:00"],["올림픽홀 카페 (올림픽홀 내)","10:00~20:00, 공연행사 시 연장"]],
@@ -170,7 +170,7 @@ const T = {
   data:"사용 데이터",period:"기준 기간",cond:"비교 조건",ndays:"비교 일수",tdays:"공연일(비교 대상)",bdays:"기준일",scope:"집계 범위",
   rowsNote:(r,d)=>`기록 ${r.toLocaleString()}건 · 관측 ${d}일 (기록 수와 독립 관측 일수는 다릅니다)`,
   nTarget:n=>`${n}일`,nBase:n=>`${n}일`,
-  entries:"입차",exits:"출차",hour:"시각",tMean:"공연일",bMean:"기준일 평균",diff:"차이",
+  entries:"입차",exits:"출차",hour:"시각",tMean:"공연일",bMean:"기준일 평균",bOne:"기준일",diff:"차이",
   legendT:(l,n)=>`${l} (${n}일${n>1?" 평균, 음영=최소~최대":""})`,legendB:(l,n)=>`${l} (${n}일${n>1?" 평균, 음영=최소~최대":""})`,
   factEntry:(h,t,b,d)=>`공연일에는 <b>${h}시대 입차 기록</b>이 기준일보다 가장 많이 늘었습니다: ${fmt(t)}건 vs ${fmt(b)}건 (+${fmt(d)}).`,
   factExit:(h,t,b,d)=>`<b>${h}시대 출차 기록</b>이 기준일보다 가장 많이 늘었습니다: ${fmt(t)}건 vs ${fmt(b)}건 (+${fmt(d)}).`,
@@ -180,19 +180,21 @@ const T = {
   startTimes:"공연일 시작 시각",
   noCmp:"비교 가능한 기록이 부족합니다",
   noCmpWeekday:"확보한 기록(2024년 7월)에는 월~목요일 대형 공연일이 없어, 같은 요일의 공연일 흐름을 보여 줄 수 없습니다. 아래 탭에서 다른 요일 기록을 참고용으로 볼 수 있습니다.",
-  otherVenue:v=>`선택한 공연장(${v})만 운영된 같은 요일 기록이 없어, KSPO DOME 공연일 기록을 참고로 보여 줍니다. 공연장 규모와 위치가 달라 흐름이 다를 수 있습니다.`,
-  sameDay:v=>`같은 날 다른 대형 공연장(${v})에서도 공연이 있습니다. 비교한 과거 공연일과 조건이 달라 차량이 더 많을 수도 있습니다(확인 안 됨).`,
+  otherVenue:v=>`아래 비교는 KSPO DOME 공연일 기준입니다. 선택한 공연장(${v})은 규모·위치가 달라 흐름이 다를 수 있어 참고용으로만 보세요.`,
+  sameDay:v=>`같은 날 다른 대형 공연장(${v})에서도 공연이 있습니다. 비교한 과거 공연일과 공연장 구성이 다를 수 있으며, 그 영향은 확인하지 않았습니다.`,
+  weekendNote:(sum)=>`기준일에도 다른 공연장 공연이 있었고 시작이 더 늦었습니다(18~19시). 한 시간대의 최대 차이에는 시작 시각 차이가 섞여 있으니, 17~23시 출차 합계(공연일이 ${fmt(sum)}건 많음)로 보세요.`,
+  mismatch:"선택한 공연과 다른 요일의 기록을 보고 있습니다. ④의 숫자도 이 기록 기준입니다.",
   holiday:h=>`선택한 날은 공휴일(${h})입니다. 기준 기록은 평일 금요일이라 조건이 다릅니다.`,
   diffStart:(s,ts)=>`선택한 공연은 ${s} 시작, 비교한 공연일은 ${ts} 시작입니다. 시작 시각이 다르면 붐비는 시간도 달라질 수 있습니다.`,
   arrive:"도착 예정 시각",leave:"출차·귀가 예정 시각",
-  arriveMsg:(h,t,b,rank)=>`${h}시대: 공연일 입차 ${fmt(t)}건 / 기준일 평균 ${fmt(b)}건. 공연일 12~23시 중 입차 기록이 ${rank}번째로 많았던 시간대입니다.`,
-  leaveMsg:(h,t,b,rank)=>`${h}시대: 공연일 출차 ${fmt(t)}건 / 기준일 평균 ${fmt(b)}건. 공연일 12~23시 중 출차 기록이 ${rank}번째로 많았던 시간대입니다.`,
+  arriveMsg:(h,t,b,rank)=>`${h}시대: 공연일 입차 ${fmt(t)}건 / 기준일 ${fmt(b)}건. 공연일 12~23시 중 입차 기록이 ${rank}번째로 많았던 시간대입니다.`,
+  leaveMsg:(h,t,b,rank)=>`${h}시대: 공연일 출차 ${fmt(t)}건 / 기준일 ${fmt(b)}건. 공연일 12~23시 중 출차 기록이 ${rank}번째로 많았던 시간대입니다.`,
   peakWarn:"과거 기록상 입차가 가장 많이 늘었던 시간대와 겹칩니다. 더 일찍 도착하거나 대중교통을 검토해 보세요.",
   exitWarn:"과거 기록상 출차 기록이 가장 많이 늘었던 시간대와 겹칩니다. 귀가 교통편과 출발 시각을 미리 정해 두세요.",
   noEnd:"공연 종료 시각 데이터가 없어 ‘종료 후 몇 분’ 안내는 하지 않습니다.",
   changeMode:"이동 수단 바꾸기",changeShow:"공연 다시 고르기",
   carHead:"자가용 이용 시",transitHead:"지하철·버스 이용 시",taxiHead:"택시 이용 시",
-  carTip:"이 기록은 동2·남2·북2문 주차구역 차량 기록입니다. 공연일에는 공연 1~2시간 전 시간대에 입차가 늘었습니다(위 ③ 참고).",
+  carTip:h=>`이 기록은 동2·남2·북2문 주차구역 차량 기록입니다. 위 ③의 비교에서 입차가 가장 많이 늘어난 시간대는 ${h}시대였습니다.`,
   transitTip:"주차장 차량 기록은 지하철·버스 이용 관객의 혼잡을 보여 주지 않습니다. 대중교통 혼잡은 이 서비스에서 확인하지 않았습니다.",
   taxiTip:"택시 기사에게 아래 한국어 카드를 보여 주세요. 승하차 위치와 혼잡은 이 서비스에서 확인하지 않았습니다.",
   live:"실시간 주차 현황",liveNA:"현재 확인 불가: 실시간 주차현황 API(인증키 필요)를 아직 연결하지 않았습니다. 아래 공식 페이지에서 확인하세요.",
@@ -202,14 +204,14 @@ const T = {
   destTitle:"목적지 카드",destBody:v=>`올림픽공원 ${v}<br>서울특별시 송파구 올림픽로 424`,
   memoEmpty:"공연·이동 수단·도착 시각을 고르면 메모가 만들어집니다.",
   memo:(s,m,a,l)=>`공연: ${s}\n이동: ${m}\n도착 예정: ${a}\n귀가 예정: ${l}\n참고: 과거 기록(2024년 7월) 비교이며 예측이 아님.`,
-  foot:()=>`<b>데이터</b>: ${A.source.name} (<a href="${A.source.url}">data.go.kr 15138735</a>, ${A.source.period}, ${A.quality.rows.toLocaleString()}건, 내려받은 날 ${A.source.downloaded}) · 공연 일정: <a href="${A.events_source.url}">올림픽공원 홈페이지</a> (${A.events_source.checked} 확인) · FAQ: <a href="${F.source.url}">data.go.kr 15089962</a>.<br><b>구현됨</b>: 공연·숙소 지역 선택 → 이동 수단 → 과거 차량 흐름 → 도착·귀가 재검토 → 날씨 대안 비교(가상) → 공식 링크, FAQ 원문, 한국어·영어 화면. <b>미구현(계획)</b>: 기상청 예보·특보 연동, 실시간 주차·유실물 API, 알림, 이동시간·경로 계산, 중국어·일본어 화면, 2025 연계 데이터 반영, 예측 모델. 날씨 대안은 가상 시나리오(설계 예시)입니다.<br>재현: <code>python analysis/analyze_parking.py</code> → <code>python analysis/build_web_data.py</code>`
+  foot:()=>`<b>데이터</b>: ${A.source.name} (<a href="${A.source.url}">data.go.kr 15138735</a>, ${A.source.period}, ${A.quality.rows.toLocaleString()}건, 내려받은 날 ${A.source.downloaded}) · 공연 일정: <a href="${A.events_source.url}">올림픽공원 홈페이지</a> (${A.events_source.checked} 확인) · FAQ: <a href="${F.source.url}">data.go.kr 15089962</a>.<br><b>구현됨</b>: 공연·숙소 지역 선택 → 이동 수단 → 과거 차량 흐름 → 도착·귀가 재검토 → 날씨 대안 비교(가상) → 공연 당일 편의 정보·공식 링크, FAQ 원문, 한국어·영어 화면. <b>미구현(계획)</b>: 기상청 예보·특보 연동, 실시간 주차·유실물 API, 알림, 이동시간·경로 계산, 중국어·일본어 화면, 2025 연계 데이터 반영, 예측 모델. 날씨 대안은 가상 시나리오(설계 예시)입니다.<br>재현: <code>python analysis/analyze_parking.py</code> → <code>python analysis/build_web_data.py</code>`
  },
  en:{title:"K-Show Day Visit Planner",subtitle:"Plan your arrival, travel and return for Olympic Park shows using past vehicle records and official information.",
   tagPast:"Past records",tagLive:"Live",tagMock:"Design example",tagHelp:"Each item is labelled with its type.",
   s1:"① Choose a show",s1note:"Large-venue shows (KSPO DOME, Olympic Hall, Ticketlink Live Arena) copied on 2026-12-01 from the Olympic Park website schedule. This is a web page, not open data; re-check times on the official page.",
   s2:"② How will you travel?",car:"Car",transit:"Subway/Bus",taxi:"Taxi",
   s3:"③ Vehicle flow on similar past show days",s4:"④ Review your arrival and return time",s5:"⑥ On-site info and official links",sW:"⑤ If the weather changes",
-  origin:"Stay / start area",walk:"Walking",originNote:"Choose your area yourself; we do not collect bookings. Saved only on this device. Travel times and routes are not calculated yet (use a map app).",
+  origin:"Where you're staying",walk:"Walking preference",originNote:"Choose your area yourself; we do not collect bookings. Saved only on this device. Travel times and routes are not calculated yet (use a map app).",
   origins:{none:"Not set",jamsil:"Jamsil/Songpa",gangnam:"Gangnam",myeongdong:"Myeongdong/Jung-gu",hongdae:"Hongdae/Mapo",other:"Other area"},walks:{normal:"Normal",low:"Prefer less walking"},
   planHead:"Base plan",fixed:"Fixed",flex:"Flexible",
   steps:(o,show,arr,lv)=>[["flex",`Leave your stay (${o})`,"Travel time not calculated here; check a map app"],["flex","Before the show (e.g., outdoor walk in Olympic Park)","Check places and hours on official pages"],["fixed",`Arrive at venue (plan ${arr}:00–${arr}:59)`,"Check entry time on the ticketing notice"],["fixed",`Show starts ${show}`,"Per official show page"],["flex",`Leave for home (plan ${lv}:00–${lv}:59)`,"Check last trains in a transport app"],["flex",`Back at your stay (${o})`,""]],
@@ -228,12 +230,12 @@ const T = {
   carNote:" (if driving, avoid the past peak entry hour or consider transit)",
   why:"Why: the hypothetical rain overlaps your outdoor plan, so we show options that keep the show arrival and reduce outdoor time. We do not guarantee a rain-free or safe route.",
   choose:"Choose this",keepBtn:"Keep original",chosen:a=>`Chosen: ${a}. Bookings and payments are never changed automatically.`,
-  notifHead:"Alerts (design, not built)",notif:"Designed: alerts only for the show/time you sign up for: forecast changes, official warnings, return-plan check. Today only in-page notices; no push alerts are sent.",
+  notifHead:"Alerts (design, not built)",notif:"Designed: alerts only for the show and time you sign up for (forecast changes, official warnings, return-plan check). Today only in-page notices; no push alerts are sent.",
   scenMemo:"Hypothetical rain plan",
   facHead:"Show-day essentials",facSrc:"Source: Olympic Park website, facilities and parking pages (checked 2026-12-01). Details may change; re-check before you go.",
   lockHead:"Luggage storage",lockBody:"Paid lockers are at the Peace Plaza information center and can be used only during its opening hours (09:00–19:00, break 12:00–13:00), per the official page.",
   lockRet:s=>`This show starts at ${s}. If it ends after 19:00, the official hours mean you cannot collect items from the lockers after the show. Check the ticketing/organiser notice for storage inside the venue.`,
-  foodHead:"Food and convenience stores",foods:[["GS25 (inside KSPO DOME 2F; Handball Stadium Gate 2-1)","08:00–22:00; KSPO DOME stores flexible"],["CU Olympic Park (Meeting Plaza, 5 min from Olympic Park Stn Exit 4)","07:00–23:00"],["Olympic Hall Cafe (inside Olympic Hall)","10:00–20:00, extended on show days"]],
+  foodHead:"Food and convenience stores",foods:[["GS25 (inside KSPO DOME 2F; Handball Stadium Gate 2-1)","08:00–22:00; KSPO DOME stores: hours vary"],["CU Olympic Park (Meeting Plaza, 5 min from Olympic Park Stn Exit 4)","07:00–23:00"],["Olympic Hall Cafe (inside Olympic Hall)","10:00–20:00, extended on show days"]],
   wcHead:"Toilets",wcBody:"We could not obtain a text list of toilet locations. Use the official facility map.",
   payHead:"Check payment methods in advance",payNote:"Items with no payment-method information on official pages are marked 'Unverified'. This service does not process payments.",
   payCols:["Item","Foreign-issued card","Apple Pay","Alipay","WeChat Pay","Confirmed facts"],
@@ -244,7 +246,7 @@ const T = {
   data:"Data",period:"Period",cond:"Comparison",ndays:"Days compared",tdays:"Show days",bdays:"Baseline days",scope:"Coverage",
   rowsNote:(r,d)=>`${r.toLocaleString()} records · ${d} observed days (record count ≠ number of independent days)`,
   nTarget:n=>`${n} day(s)`,nBase:n=>`${n} day(s)`,
-  entries:"Entries",exits:"Exits",hour:"Hour",tMean:"Show day",bMean:"Baseline avg",diff:"Diff",
+  entries:"Entries",exits:"Exits",hour:"Hour",tMean:"Show day",bMean:"Baseline avg",bOne:"Baseline",diff:"Diff",
   legendT:(l,n)=>`${l} (${n} day${n>1?"s, mean; band=min–max":""})`,legendB:(l,n)=>`${l} (${n} day${n>1?"s, mean; band=min–max":""})`,
   factEntry:(h,t,b,d)=>`On show days, <b>entries at ${h}:00–${h}:59</b> rose most versus baseline: ${fmt(t)} vs ${fmt(b)} (+${fmt(d)}).`,
   factExit:(h,t,b,d)=>`<b>Exits at ${h}:00–${h}:59</b> rose most versus baseline: ${fmt(t)} vs ${fmt(b)} (+${fmt(d)}).`,
@@ -254,19 +256,21 @@ const T = {
   startTimes:"Show start times",
   noCmp:"Not enough comparable records",
   noCmpWeekday:"Our records (July 2024) contain no Monday–Thursday large-venue show days, so we cannot show a same-weekday show pattern. You can view other weekdays below for reference only.",
-  otherVenue:v=>`There is no same-weekday record where only ${v} was in use, so KSPO DOME show days are shown for reference. Venue size and location differ.`,
-  sameDay:v=>`Other large venues (${v}) also have shows that day. Conditions differ from the compared past days; traffic may be heavier (not verified).`,
+  otherVenue:v=>`The comparison below is based on KSPO DOME show days. ${v} differs in size and location, so use it for reference only.`,
+  sameDay:v=>`Other large venues (${v}) also have shows that day. The venue mix may differ from the compared past days; we have not checked the effect.`,
+  weekendNote:(sum)=>`The baseline day also had shows at other venues that started later (18:00–19:00). Single-hour peaks mix in start-time differences, so read the 17:00–23:59 exit total instead (show days had ${fmt(sum)} more).`,
+  mismatch:"You are viewing a different weekday from your show. Numbers in ④ also use this record.",
   holiday:h=>`The selected date is a public holiday (${h}). The baseline is ordinary Fridays, so conditions differ.`,
   diffStart:(s,ts)=>`Your show starts at ${s}; the compared show days started at ${ts}. A different start time may shift busy hours.`,
   arrive:"Planned arrival",leave:"Planned departure",
-  arriveMsg:(h,t,b,rank)=>`${h}:00–${h}:59: ${fmt(t)} entries on show days / baseline avg ${fmt(b)}. Rank ${rank} among 12:00–23:59 on show days.`,
-  leaveMsg:(h,t,b,rank)=>`${h}:00–${h}:59: ${fmt(t)} exits on show days / baseline avg ${fmt(b)}. Rank ${rank} among 12:00–23:59 on show days.`,
+  arriveMsg:(h,t,b,rank)=>`${h}:00–${h}:59: ${fmt(t)} entries on show days / baseline ${fmt(b)}. Rank ${rank} among 12:00–23:59 on show days.`,
+  leaveMsg:(h,t,b,rank)=>`${h}:00–${h}:59: ${fmt(t)} exits on show days / baseline ${fmt(b)}. Rank ${rank} among 12:00–23:59 on show days.`,
   peakWarn:"This overlaps the hour when entries rose most in past records. Consider arriving earlier or using public transport.",
   exitWarn:"This overlaps the hour when exit records rose most in the past. Decide your way home and departure time in advance.",
   noEnd:"We have no show end times, so we do not give ‘minutes after the show’ advice.",
   changeMode:"Change travel mode",changeShow:"Choose another show",
   carHead:"If you drive",transitHead:"If you take the subway/bus",taxiHead:"If you take a taxi",
-  carTip:"These are vehicle records for the East 2, South 2 and North 2 Gate parking areas. On show days, entries rose 1–2 hours before the show (see ③).",
+  carTip:h=>`These are vehicle records for the East 2, South 2 and North 2 Gate parking areas. In the comparison in ③, entries rose most at ${h}:00–${h}:59.`,
   transitTip:"Parking records do not show crowding for subway or bus users. We have not checked public transport crowding.",
   taxiTip:"Show the Korean card below to the driver. We have not checked drop-off points or crowding.",
   live:"Live parking status",liveNA:"Not available now: the live parking API (key required) is not connected yet. Please check the official page below.",
@@ -276,7 +280,7 @@ const T = {
   destTitle:"Destination card",destBody:v=>`올림픽공원 ${v}<br>서울특별시 송파구 올림픽로 424`,
   memoEmpty:"Choose a show, travel mode and arrival time to build your note.",
   memo:(s,m,a,l)=>`Show: ${s}\nTravel: ${m}\nArrive: ${a}\nLeave: ${l}\nNote: based on past records (July 2024), not a forecast.`,
-  foot:()=>`<b>Data</b>: KSPO&CO Olympic Park parking entry/exit records (<a href="${A.source.url}">data.go.kr 15138735</a>, 2024-07-01 to 07-31, ${A.quality.rows.toLocaleString()} records, downloaded ${A.source.downloaded}) · Show schedule: <a href="${A.events_source.url}">Olympic Park website</a> (checked ${A.events_source.checked}) · FAQ: <a href="${F.source.url}">data.go.kr 15089962</a>.<br><b>Built</b>: show → travel mode → past vehicle flow → arrival/return review → official links, FAQ text, Korean/English UI. <b>Not built (planned)</b>: KMA forecast/warnings, live parking and lost-item APIs, alerts, travel time/route calculation, Chinese/Japanese UI, 2025 linked data, prediction models. Weather alternatives are a hypothetical scenario (design example).<br>Reproduce: <code>python analysis/analyze_parking.py</code> → <code>python analysis/build_web_data.py</code>`
+  foot:()=>`<b>Data</b>: KSPO&CO Olympic Park parking entry/exit records (<a href="${A.source.url}">data.go.kr 15138735</a>, 2024-07-01 to 07-31, ${A.quality.rows.toLocaleString()} records, downloaded ${A.source.downloaded}) · Show schedule: <a href="${A.events_source.url}">Olympic Park website</a> (checked ${A.events_source.checked}) · FAQ: <a href="${F.source.url}">data.go.kr 15089962</a>.<br><b>Built</b>: show and stay area → travel mode → past vehicle flow → arrival/return review → weather alternatives (hypothetical) → show-day essentials and official links, FAQ text, Korean/English UI. <b>Not built (planned)</b>: KMA forecast/warnings, live parking and lost-item APIs, alerts, travel time/route calculation, Chinese/Japanese UI, 2025 linked data, prediction models. Weather alternatives are a hypothetical scenario (design example).<br>Reproduce: <code>python analysis/analyze_parking.py</code> → <code>python analysis/build_web_data.py</code>`
  }
 };
 const LINKS = {parking:"https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20111000000",parkLive:"https://www.ksponco.or.kr/online/main/parking.do",parkCong:"https://www.ksponco.or.kr/olympicpark/parkingInfo?mid=a20111000000",way:"https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20109000000",faq:"https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20710000000",lost:"https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20711010000",eng:"https://www.ksponco.or.kr/olympicpark/english"};
@@ -290,8 +294,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const venueName = v => st.lang==="en" ? (VENUE_EN[v]||v) : v;
 const dowName = d => st.lang==="en" ? DOW_EN[d] : d;
-const today = "2026-12-01";
-const shows = A.upcoming_shows.filter(s => s.date >= today).sort((a,b)=> (a.date+a.start).localeCompare(b.date+b.start));
+const today = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10); // 한국 시간 기준 오늘
+const allShows = A.upcoming_shows.slice().sort((a,b)=> (a.date+a.start).localeCompare(b.date+b.start));
+const upcoming = allShows.filter(s => s.date >= today);
+const pastOnly = upcoming.length === 0;
+const shows = pastOnly ? allShows : upcoming;
 let listOpen = false;
 
 function showKey(s){ return s.date+"|"+s.venue+"|"+s.start; }
@@ -315,7 +322,8 @@ function renderStatic(){
 
 function renderShows(){
   const cur = selectedShow(); const list = (cur && !listOpen) ? [cur] : shows;
-  $("shows").innerHTML = list.map(s => `<button class="show" data-k="${esc(showKey(s))}" aria-pressed="${showKey(s)===st.show}">
+  const pastNote = pastOnly ? `<p class="notice small">${st.lang==="en"?"All listed shows have passed. They remain for demonstration only.":"목록의 공연은 모두 지났습니다. 시연용으로만 남겨 둡니다."}</p>` : "";
+  $("shows").innerHTML = pastNote + list.map(s => `<button class="show" data-k="${esc(showKey(s))}" aria-pressed="${showKey(s)===st.show}">
     <span class="d">${s.date.slice(5).replace("-","/")} (${dowName(s.dow)}) ${s.start}</span><span class="t">${esc(s.title)}</span><span class="v">${esc(venueName(s.venue))}${HOL[s.date]?` · <span class="tag warn">${st.lang==="en"?"Holiday":"공휴일"}</span>`:""}</span></button>`).join("") + ((cur && !listOpen) ? `<button class="lang" id="openList" style="font:inherit;padding:6px 12px;justify-self:start">${st.lang==="en"?`Show all ${shows.length} shows`:`전체 공연 ${shows.length}건 보기`}</button>` : "");
   const ol = document.getElementById("openList"); if(ol) ol.onclick = () => { listOpen = true; renderShows(); };
   $("shows").querySelectorAll(".show").forEach(b => b.onclick = () => { listOpen = false; st.show = b.dataset.k; const c = cmpFor(selectedShow()); if(c.key) st.cmp = c.key; st.arrive = null; st.leave = null; save(); render(); document.getElementById("step2").scrollIntoView({behavior:"smooth",block:"start"}); });
@@ -352,9 +360,11 @@ function renderCmp(){
   if(show && auto.reason==="weekday") pre += `<div class="notice"><b>${L_.noCmp}</b><br>${L_.noCmpWeekday}</div>`;
   if(show && auto.reason==="otherVenue") pre += `<div class="notice">${L_.otherVenue(venueName(show.venue))}</div>`;
   if(show){ const others=[...new Set(shows.filter(x=>x.date===show.date && x.venue!==show.venue).map(x=>venueName(x.venue)))]; if(others.length) pre += `<div class="notice">${L_.sameDay(others.join(", "))}</div>`; }
+  if(show && auto.key && auto.key!==st.cmp) pre += `<div class="notice">${L_.mismatch}</div>`;
+  if(st.cmp!=="fri") pre += `<div class="notice">${L_.weekendNote(c.summary.exits_excess_sum_17_23)}</div>`;
   if(show && HOL[show.date] && st.cmp==="fri") pre += `<div class="notice">${L_.holiday(HOL[show.date])}</div>`;
   const tStarts = c.target_days_detail.map(d=>`${d.date.slice(5)} ${d.starts}`).join(" / ");
-  if(show && !auto.reason && auto.key===st.cmp) { const ts=[...new Set(c.target_days_detail.flatMap(d=>d.starts.split(", ").filter(x=>x.startsWith("KSPO DOME")).map(x=>x.replace("KSPO DOME ",""))))].join(", "); if(ts && ts!==show.start) pre += `<div class="notice">${L_.diffStart(show.start, ts)}</div>`; }
+  if(show && !auto.reason && auto.key===st.cmp) { const ts=[...new Set(c.target_days_detail.flatMap(d=>d.starts.split(", ").filter(x=>x.startsWith("KSPO DOME")).map(x=>x.replace("KSPO DOME ",""))))].join(", "); if(ts && !ts.split(", ").includes(show.start)) pre += `<div class="notice">${L_.diffStart(show.start, ts)}</div>`; }
   const s = c.summary;
   const tLab = st.lang==="en" ? {"fri":"KSPO DOME show Friday","sat":"KSPO DOME show Saturdays","sun":"KSPO DOME show Sundays"}[st.cmp] : c.target_label;
   const bLab = st.lang==="en" ? {"fri":"Fridays without large shows","sat":"Saturday without KSPO DOME show","sun":"Sunday without KSPO DOME show"}[st.cmp] : c.base_label;
@@ -377,26 +387,28 @@ function renderCmp(){
   <p class="muted small">${L_.notPred} ${L_.noEnd}</p>
   <div class="legend"><span><i style="background:var(--accent)"></i>${L_.legendT(tLab,c.target_n)}</span><span><i style="background:var(--base)"></i>${L_.legendB(bLab,c.base_n)}</span></div>
   <div class="chart"><h3>${L_.entries}</h3>${chartSVG(c,"entries")}<h3>${L_.exits}</h3>${chartSVG(c,"exits")}</div>
-  <details><summary>${st.lang==="en"?"Hourly table (12–23h)":"시간대별 집계표 (12~23시)"}</summary><div class="tablewrap"><table id="cmpTable"><thead><tr><th>${L_.hour}</th><th>${L_.entries} ${L_.tMean}</th><th>${L_.bMean}</th><th>${L_.diff}</th><th>${L_.exits} ${L_.tMean}</th><th>${L_.bMean}</th><th>${L_.diff}</th></tr></thead><tbody>${tbl}</tbody></table></div></details>`;
+  <details><summary>${st.lang==="en"?"Hourly table (12–23h)":"시간대별 집계표 (12~23시)"}</summary><div class="tablewrap"><table id="cmpTable"><thead><tr><th>${L_.hour}</th><th>${L_.entries} ${L_.tMean}</th><th>${c.base_n>1?L_.bMean:L_.bOne}</th><th>${L_.diff}</th><th>${L_.exits} ${L_.tMean}</th><th>${c.base_n>1?L_.bMean:L_.bOne}</th><th>${L_.diff}</th></tr></thead><tbody>${tbl}</tbody></table></div></details>`;
 }
 
 function renderPlan(){
   const show = selectedShow(), L_=L(); const c = A.comparisons[st.cmp];
   if(!show){ $("planBody").innerHTML = `<p class="muted">${L_.pickShow}</p>`; return; }
   const sh = parseInt(show.start);
-  if(st.arrive==null) st.arrive = Math.max(12, sh-2);
-  if(st.leave==null) st.leave = Math.min(23, sh+3);
+  const aMax = Math.max(12, sh-1), lMin = Math.min(23, sh+1);
+  if(st.arrive==null || st.arrive>aMax) st.arrive = Math.max(12, sh-2);
+  if(st.leave==null || st.leave<lMin) st.leave = Math.min(23, sh+3);
   const opt = (sel, from, to) => Array.from({length:to-from+1},(_,i)=>from+i).map(h=>`<option value="${h}" ${h===sel?"selected":""}>${h}:00–${h}:59</option>`).join("");
   const rA = c.hourly[st.arrive], rL = c.hourly[st.leave];
   const auto = cmpFor(show);
-  const refNote = auto.reason ? `<p class="notice small">${st.lang==="en"?"Reference only: see the notice in ③.":"참고용: ③의 안내를 확인하세요."}</p>` : "";
+  const ref = !!auto.reason || (auto.key && auto.key!==st.cmp);
+  const refNote = ref ? `<p class="notice small">${st.lang==="en"?"Reference only: see the notice in ③.":"참고용: ③의 안내를 확인하세요."}</p>` : "";
   $("planBody").innerHTML = `${refNote}
-   <div class="row"><label for="arr">${L_.arrive}</label><select id="arr">${opt(st.arrive,12,22)}</select></div>
+   <div class="row"><label for="arr">${L_.arrive}</label><select id="arr">${opt(st.arrive,12,aMax)}</select></div>
    <p class="small">${L_.arriveMsg(st.arrive, rA.target_entries_mean, rA.base_entries_mean, rankOf(c,"entries",st.arrive))}</p>
-   ${st.arrive===c.summary.max_entry_excess_hour?`<div class="notice small">${L_.peakWarn}</div>`:""}
-   <div class="row"><label for="lv">${L_.leave}</label><select id="lv">${opt(st.leave,sh,23)}</select></div>
+   ${!ref && st.arrive===c.summary.max_entry_excess_hour?`<div class="notice small">${L_.peakWarn}</div>`:""}
+   <div class="row"><label for="lv">${L_.leave}</label><select id="lv">${opt(st.leave,lMin,23)}</select></div>
    <p class="small">${L_.leaveMsg(st.leave, rL.target_exits_mean, rL.base_exits_mean, rankOf(c,"exits",st.leave))}</p>
-   ${st.leave===c.summary.max_exit_excess_hour?`<div class="notice small">${L_.exitWarn}</div>`:""}
+   ${!ref && st.leave===c.summary.max_exit_excess_hour?`<div class="notice small">${L_.exitWarn}</div>`:""}
    <p class="muted small">${L_.noEnd}</p>
    <div class="row"><button class="lang" id="goMode" style="font:inherit;padding:6px 12px">${L_.changeMode}</button><button class="lang" id="goShow" style="font:inherit;padding:6px 12px">${L_.changeShow}</button></div>`;
   $("arr").onchange = e => { st.arrive = +e.target.value; save(); render(); };
@@ -410,7 +422,7 @@ function renderInfo(){
   let h = "";
   if(!st.mode) h += `<p class="muted">${L_.pickMode}</p>`;
   if(st.mode==="car"){
-    h += `<h3>${L_.carHead}</h3><p class="small">${L_.carTip}</p>
+    h += `<h3>${L_.carHead}</h3><p class="small">${L_.carTip(A.comparisons[st.cmp].summary.max_entry_excess_hour)}</p>
      <div class="row"><b>${L_.live}</b><span class="tag live">${L_.tagLive}</span></div><div class="notice small">${L_.liveNA}</div>
      <div class="links small"><a href="${LINKS.parkLive}" target="_blank" rel="noopener">${L_.lParkLive}</a><a href="${LINKS.parkCong}" target="_blank" rel="noopener">${L_.lParkCong}</a><a href="${LINKS.parking}" target="_blank" rel="noopener">${L_.lParking}</a></div>`;
   }
@@ -449,7 +461,7 @@ function renderWeather(){
     h += `<div class="notice small" style="border-color:var(--mock);background:var(--mock-bg)">${L_.scenNote}</div><h3>${L_.altHead}</h3>
      <div class="tablewrap"><table><thead><tr>${L_.altCols.map(c=>`<th style="text-align:left">${c}</th>`).join("")}<th></th></tr></thead><tbody>` +
      alts.map(a=>`<tr class="${st.alt===a[0]?"hl":""}"><td style="text-align:left;white-space:normal"><b>${esc(a[1])}</b></td>${a.slice(2).map(x=>`<td style="text-align:left;white-space:normal">${esc(x)}</td>`).join("")}<td><button class="lang alt" data-a="${a[0]}" style="font:inherit;padding:4px 8px">${a[0]==="keep"?L_.keepBtn:L_.choose}</button></td></tr>`).join("") +
-     `</tbody></table></div><p class="small">${L_.why}</p>` + (st.alt?`<div class="fact small">${L_.chosen(alts.find(a=>a[0]===st.alt)[1])}</div>`:"") +
+     `</tbody></table></div><p class="small">${L_.why}</p>` + (st.alt && alts.find(a=>a[0]===st.alt)?`<div class="fact small">${L_.chosen(alts.find(a=>a[0]===st.alt)[1])}</div>`:"") +
      `<p class="small" style="margin-top:8px"><a href="https://soma.kspo.or.kr/" target="_blank" rel="noopener">${st.lang==="en"?"SOMA Museum (official)":"소마미술관 공식 페이지"}</a></p>`;
   }
   h += `<h3>${L_.notifHead} <span class="tag mock">${L_.tagMock}</span></h3><p class="small muted">${L_.notif}</p>`;
@@ -461,7 +473,7 @@ function memoText(){
   const show = selectedShow(), L_=L();
   if(!show || !st.mode) return null;
   const s = `${show.date} (${dowName(show.dow)}) ${show.start} ${show.title} @ ${venueName(show.venue)}`;
-  const extra = `${L_.origin}: ${L_.origins[st.origin||"none"]} · ${L_.walk}: ${L_.walks[st.walk||"normal"]}` + (st.scen && st.alt ? `\n${L_.scenMemo}: ${L_.alts("").find(a=>a[0]===st.alt)[1]}` : "");
+  const extra = `${L_.origin}: ${L_.origins[st.origin||"none"]} · ${L_.walk}: ${L_.walks[st.walk||"normal"]}` + (st.scen && st.alt && L_.alts("").find(a=>a[0]===st.alt) ? `\n${L_.scenMemo}: ${L_.alts("").find(a=>a[0]===st.alt)[1]}` : "");
   return extra + "\n" + L_.memo(s, L_[st.mode], st.arrive!=null?`${st.arrive}:00–${st.arrive}:59`:"-", st.leave!=null?`${st.leave}:00–${st.leave}:59`:"-");
 }
 function renderMemo(){
@@ -475,7 +487,9 @@ function renderMemo(){
   if(s){ st.show = showKey(s); const c = cmpFor(s); if(c.key) st.cmp = c.key; st.arrive = null; st.leave = null; }
   if(["car","transit","taxi"].includes(q.get("mode"))) st.mode = q.get("mode");
   if(["ko","en"].includes(q.get("lang"))) st.lang = q.get("lang");
-  if(q.get("scen")==="rain") st.scen = true; if(q.get("origin")) st.origin = q.get("origin"); if(q.get("alt")) st.alt = q.get("alt"); })();
+  if(q.get("scen")==="rain") st.scen = true; if(["none","jamsil","gangnam","myeongdong","hongdae","other"].includes(q.get("origin"))) st.origin = q.get("origin"); if(["keep","place","time","activity"].includes(q.get("alt"))) st.alt = q.get("alt"); })();
+(function(){ if(!T.ko.origins[st.origin]) st.origin = "none"; if(!["keep","place","time","activity",null].includes(st.alt)) st.alt = null;
+  const s0 = selectedShow(); if(s0){ const c0 = cmpFor(s0); if(c0.key) st.cmp = c0.key; } else st.show = null; })();
 (function(){ const t = new URLSearchParams(location.search).get("theme"); if(t==="light"||t==="dark") document.documentElement.dataset.theme = t; })();
 function renderSelects(){ const L_=L();
   $("origin").innerHTML = Object.entries(L_.origins).map(([k,v])=>`<option value="${k}" ${k===st.origin?"selected":""}>${v}</option>`).join("");

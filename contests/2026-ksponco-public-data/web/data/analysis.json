@@ -44,7 +44,9 @@
    "6월 말에 들어와 7월에 나간 차량은 파일에 없으므로 7월 1일 새벽 출차는 과소 집계된다.",
    "출차일시는 2024-08-18까지 있으나 출차 비교는 7월 날짜만 사용한다."
   ],
-  "exact_duplicate_share": 0.1016
+  "exact_duplicate_share": 0.1016,
+  "short_stay_le10_share": 0.3138,
+  "duplicate_share_among_short_stay": 0.2611
  },
  "day_labels": [
   {
@@ -101,7 +103,7 @@
    "date": "2024-07-06",
    "venues": "올림픽홀 + 핸드볼경기장",
    "starts": "핸드볼경기장 18:00, 올림픽홀 19:00",
-   "titles": "10CM 1st Fan Concert <10CM YOU> / CHA EUN-WOO 2024 Just One 10 Minute [Mystery Elevator] Encore in Seoul",
+   "titles": "핸드볼경기장: CHA EUN-WOO 2024 Just One 10 Minute [Mystery Elevator] Encore in Seoul / 올림픽홀: 10CM 1st Fan Concert <10CM YOU>",
    "dow": "토",
    "large_show": true,
    "kspo_dome": false,
@@ -111,7 +113,7 @@
    "date": "2024-07-07",
    "venues": "올림픽홀",
    "starts": "올림픽홀 18:00",
-   "titles": "10CM 1st Fan Concert <10CM YOU>",
+   "titles": "올림픽홀: 10CM 1st Fan Concert <10CM YOU>",
    "dow": "일",
    "large_show": true,
    "kspo_dome": false,
@@ -161,7 +163,7 @@
    "date": "2024-07-12",
    "venues": "KSPO DOME",
    "starts": "KSPO DOME 19:00",
-   "titles": "THE BOYZ WORLD TOUR : ZENERATION II",
+   "titles": "KSPO DOME: THE BOYZ WORLD TOUR : ZENERATION II",
    "dow": "금",
    "large_show": true,
    "kspo_dome": true,
@@ -171,7 +173,7 @@
    "date": "2024-07-13",
    "venues": "KSPO DOME + 올림픽홀",
    "starts": "KSPO DOME 17:00, 올림픽홀 18:00",
-   "titles": "DPR SEOUL CONCERT 2024 [The Dream Reborn Tour] / THE BOYZ WORLD TOUR : ZENERATION II",
+   "titles": "KSPO DOME: THE BOYZ WORLD TOUR : ZENERATION II / 올림픽홀: DPR SEOUL CONCERT 2024 [The Dream Reborn Tour]",
    "dow": "토",
    "large_show": true,
    "kspo_dome": true,
@@ -181,7 +183,7 @@
    "date": "2024-07-14",
    "venues": "KSPO DOME + 올림픽홀",
    "starts": "KSPO DOME 16:00, 올림픽홀 16:00",
-   "titles": "DPR SEOUL CONCERT 2024 [The Dream Reborn Tour] / THE BOYZ WORLD TOUR : ZENERATION II",
+   "titles": "KSPO DOME: THE BOYZ WORLD TOUR : ZENERATION II / 올림픽홀: DPR SEOUL CONCERT 2024 [The Dream Reborn Tour]",
    "dow": "일",
    "large_show": true,
    "kspo_dome": true,
@@ -241,7 +243,7 @@
    "date": "2024-07-20",
    "venues": "KSPO DOME + 올림픽홀",
    "starts": "KSPO DOME 18:00, 올림픽홀 18:00",
-   "titles": "2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE / SG워너비 콘서트 : 우리의 노래 2024 앙코르",
+   "titles": "KSPO DOME: SG워너비 콘서트 : 우리의 노래 2024 앙코르 / 올림픽홀: 2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE",
    "dow": "토",
    "large_show": true,
    "kspo_dome": true,
@@ -251,7 +253,7 @@
    "date": "2024-07-21",
    "venues": "KSPO DOME + 올림픽홀",
    "starts": "KSPO DOME 17:00, 올림픽홀 16:00",
-   "titles": "2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE / SG워너비 콘서트 : 우리의 노래 2024 앙코르",
+   "titles": "KSPO DOME: SG워너비 콘서트 : 우리의 노래 2024 앙코르 / 올림픽홀: 2024 Whee In 1ST WORLD TOUR : WHEE IN THE MOOD [BEYOND] ENCORE",
    "dow": "일",
    "large_show": true,
    "kspo_dome": true,
@@ -311,7 +313,7 @@
    "date": "2024-07-27",
    "venues": "KSPO DOME",
    "starts": "KSPO DOME 18:00",
-   "titles": "2024 BAEKHYUN ASIA TOUR 'Lonsdaleite[dot]'",
+   "titles": "KSPO DOME: 2024 BAEKHYUN ASIA TOUR 'Lonsdaleite[dot]'",
    "dow": "토",
    "large_show": true,
    "kspo_dome": true,
@@ -321,7 +323,7 @@
    "date": "2024-07-28",
    "venues": "KSPO DOME",
    "starts": "KSPO DOME 16:00",
-   "titles": "2024 BAEKHYUN ASIA TOUR 'Lonsdaleite[dot]'",
+   "titles": "KSPO DOME: 2024 BAEKHYUN ASIA TOUR 'Lonsdaleite[dot]'",
    "dow": "일",
    "large_show": true,
    "kspo_dome": true,
@@ -363,7 +365,7 @@
    "title": "금요일: KSPO DOME 공연일 vs 공연 없는 금요일",
    "target_label": "KSPO DOME 공연 금요일",
    "base_label": "대형 공연 없는 금요일",
-   "condition": "같은 요일(금) · 공연일 vs 비공연일",
+   "condition": "같은 요일(금) · 대형 공연일 vs 대형 공연 없는 날(소공연장 상시 공연은 양쪽 모두 있음)",
    "clean": true,
    "target": [
     "2024-07-12"
@@ -410,7 +412,9 @@
     "max_entry_excess": 274.3,
     "max_exit_excess_hour": 22,
     "max_exit_excess": 415.7,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 1039.9,
+    "exits_excess_sum_17_23": 1092.4
    },
    "summary_dedup": {
     "target_entry_peak_hour": 17,
@@ -423,7 +427,9 @@
     "max_entry_excess": 191.3,
     "max_exit_excess_hour": 22,
     "max_exit_excess": 393.0,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 680.9,
+    "exits_excess_sum_17_23": 830.7
    },
    "summary_stay10": {
     "target_entry_peak_hour": 13,
@@ -436,7 +442,9 @@
     "max_entry_excess": 117.7,
     "max_exit_excess_hour": 22,
     "max_exit_excess": 304.7,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 360.5,
+    "exits_excess_sum_17_23": 549.4
    },
    "robust_entry_excess_hour": true,
    "robust_exit_excess_hour": true,
@@ -902,7 +910,9 @@
     "max_entry_excess": 381.0,
     "max_exit_excess_hour": 21,
     "max_exit_excess": 417.3,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 799.6,
+    "exits_excess_sum_17_23": 694.6
    },
    "summary_dedup": {
     "target_entry_peak_hour": 16,
@@ -915,7 +925,9 @@
     "max_entry_excess": 256.7,
     "max_exit_excess_hour": 21,
     "max_exit_excess": 365.7,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 522.0,
+    "exits_excess_sum_17_23": 569.4
    },
    "summary_stay10": {
     "target_entry_peak_hour": 16,
@@ -928,7 +940,9 @@
     "max_entry_excess": 167.7,
     "max_exit_excess_hour": 21,
     "max_exit_excess": 332.7,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 366.5,
+    "exits_excess_sum_17_23": 486.1
    },
    "robust_entry_excess_hour": true,
    "robust_exit_excess_hour": true,
@@ -1394,7 +1408,9 @@
     "max_entry_excess": 357.0,
     "max_exit_excess_hour": 20,
     "max_exit_excess": 635.3,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 1427.9,
+    "exits_excess_sum_17_23": 1204.8
    },
    "summary_dedup": {
     "target_entry_peak_hour": 15,
@@ -1407,7 +1423,9 @@
     "max_entry_excess": 223.3,
     "max_exit_excess_hour": 20,
     "max_exit_excess": 571.0,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 1021.0,
+    "exits_excess_sum_17_23": 1104.4
    },
    "summary_stay10": {
     "target_entry_peak_hour": 15,
@@ -1420,7 +1438,9 @@
     "max_entry_excess": 158.0,
     "max_exit_excess_hour": 20,
     "max_exit_excess": 516.7,
-    "window": "12~24시"
+    "window": "12~24시",
+    "entries_excess_sum_12_19": 666.4,
+    "exits_excess_sum_17_23": 922.4
    },
    "robust_entry_excess_hour": false,
    "robust_exit_excess_hour": true,

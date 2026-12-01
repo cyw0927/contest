@@ -75,6 +75,8 @@ def quality(d: pd.DataFrame) -> dict:
         ],
     }
     q["exact_duplicate_share"] = round(q["exact_duplicate_rows"] / q["rows"], 4)
+    q["short_stay_le10_share"] = round(float((dur <= 10).mean()), 4)
+    q["duplicate_share_among_short_stay"] = round(float(dup_mask[dur <= 10].mean()), 4)
     return q
 
 
@@ -107,7 +109,7 @@ def classify_days(events: pd.DataFrame) -> pd.DataFrame:
     g = ev.groupby("date").agg(
         venues=("venue", lambda s: " + ".join(sorted(set(s)))),
         starts=("start_time", lambda s: ", ".join(f"{v} {t}" for v, t in zip(ev.loc[s.index, "venue"], s))),
-        titles=("title", lambda s: " / ".join(sorted(set(s)))),
+        titles=("title", lambda s: " / ".join(f"{v}: {t}" for v, t in zip(ev.loc[s.index, "venue"], s))),
     ).reset_index()
     days = days.merge(g, on="date", how="left")
     days["dow"] = days["date"].dt.dayofweek.map(lambda i: DOW_KO[i])
@@ -156,6 +158,9 @@ def summarize(c: pd.DataFrame, window=(12, 24)) -> dict:
         "max_entry_excess_hour": int(de["hour"]), "max_entry_excess": float(de["entries_diff"]),
         "max_exit_excess_hour": int(dx["hour"]), "max_exit_excess": float(dx["exits_diff"]),
         "window": f"{window[0]}~{window[1]}시",
+        # 한 시간대 최댓값은 기준일 공연 시작 시각에 따라 이동할 수 있으므로 구간 합계도 함께 본다
+        "entries_excess_sum_12_19": round(float(c[(c["hour"] >= 12) & (c["hour"] <= 19)]["entries_diff"].sum()), 1),
+        "exits_excess_sum_17_23": round(float(c[(c["hour"] >= 17) & (c["hour"] <= 23)]["exits_diff"].sum()), 1),
     }
 
 
@@ -208,6 +213,9 @@ def main() -> None:
     td = hourly_table(d, "dedup")
     ts = hourly_table(d, "stay10")
     t.to_csv(OUT / "hourly_by_day.csv", index=False, encoding="utf-8-sig")
+    dd = d.assign(stay_min=(d["exit"] - d["entry"]).dt.total_seconds() / 60, date=d["entry"].dt.strftime("%Y-%m-%d"), hour=d["entry"].dt.hour)
+    ss = dd.groupby(["date", "hour"]).agg(entries=("stay_min", "size"), short_le10_share=("stay_min", lambda x: round(float((x <= 10).mean()), 3))).reset_index()
+    ss.to_csv(OUT / "short_stay_by_day_hour.csv", index=False, encoding="utf-8-sig")
     days.to_csv(OUT / "day_labels.csv", index=False, encoding="utf-8-sig")
 
     def ds(mask):
@@ -224,7 +232,7 @@ def main() -> None:
     specs = {
         "fri": dict(target=fri_show, base=fri_base, title="금요일: KSPO DOME 공연일 vs 공연 없는 금요일",
                     target_label="KSPO DOME 공연 금요일", base_label="대형 공연 없는 금요일",
-                    condition="같은 요일(금) · 공연일 vs 비공연일", clean=True),
+                    condition="같은 요일(금) · 대형 공연일 vs 대형 공연 없는 날(소공연장 상시 공연은 양쪽 모두 있음)", clean=True),
         "sat": dict(target=sat_dome, base=sat_nodome, title="토요일: KSPO DOME 공연 유무 (기준일도 다른 공연장 공연)",
                     target_label="KSPO DOME 공연 토요일", base_label="KSPO DOME 공연 없는 토요일",
                     condition="같은 요일(토) · KSPO DOME 유무. 비공연 토요일이 없어 공연일 vs 비공연일 비교 불가", clean=False),
